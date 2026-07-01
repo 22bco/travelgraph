@@ -1,0 +1,36 @@
+%% Ilustra el grafo FORMAL del modelo (grafos/grafo_seed.cypher):
+%% Continente -> Paises -> Ciudades, conectadas por RUTA. NO incluye LugarTuristico (vive en Mongo).
+graph LR
+    subgraph Jerarquia[Jerarquia geografica - CONTIENE]
+        CONT[Continente: America]
+        P1[Pais: Chile]
+        P2[Pais: Peru]
+        P3[Pais: Brasil]
+        P4[Pais: Argentina]
+        CONT --> P1
+        CONT --> P2
+        CONT --> P3
+        CONT --> P4
+    end
+
+    P1 --> STGO[Ciudad: Santiago]
+    P1 --> VALPO[Ciudad: Valparaiso]
+    P1 --> PNAT[Ciudad: Puerto Natales]
+    P2 --> CUSCO[Ciudad: Cusco]
+    P2 --> LIMA[Ciudad: Lima]
+    P3 --> RIO[Ciudad: Rio de Janeiro]
+    P4 --> BSAS[Ciudad: Buenos Aires]
+
+    STGO -- "RUTA bus 1.5h" --> VALPO
+    STGO -- "RUTA avion 3.7h" --> LIMA
+    LIMA -- "RUTA avion 1.4h" --> CUSCO
+    STGO -- "RUTA avion 2.2h" --> BSAS
+    BSAS -- "RUTA avion 2.8h" --> RIO
+    STGO -- "RUTA avion 3.5h" --> PNAT
+
+    classDef cont fill:#b39ddb,stroke:#4527a0,color:#000
+    classDef pais fill:#90caf9,stroke:#1565c0,color:#000
+    classDef ciudad fill:#a5d6a7,stroke:#2e7d32,color:#000
+    class CONT cont
+    class P1,P2,P3,P4 pais
+    class STGO,VALPO,PNAT,CUSCO,LIMA,RIO,BSAS ciudad

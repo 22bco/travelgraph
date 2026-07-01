@@ -1,0 +1,85 @@
+classDiagram
+    direction TB
+
+    class Continente {
+        +String codigo
+        +String nombre
+    }
+    class Pais {
+        +String codigo
+        +String nombre
+        +String idioma
+        +String moneda
+    }
+    class Ciudad {
+        +String id
+        +String nombre
+        +Float latitud
+        +Float longitud
+    }
+    class Ruta {
+        +String id
+        +Float distanciaKm
+        +Float duracionHoras
+        +Float costoUSD
+    }
+    class LugarTuristico {
+        +String id
+        +String nombre
+        +String descripcion
+        +Money precioEntrada
+        +List actividades
+    }
+    class Itinerario {
+        +String id
+        +String titulo
+        +Date fechaInicio
+        +Date fechaFin
+    }
+    class Usuario {
+        +Int id
+        +String nombre
+        +String email
+        +String paisOrigen
+    }
+    class Resena {
+        +Int id
+        +Int calificacion
+        +String comentario
+        +Date fecha
+    }
+    class Categoria {
+        +Int id
+        +String nombre
+    }
+    class MedioTransporte {
+        +Int id
+        +String nombre
+        +String tipo
+    }
+
+    Continente "1" --> "0..*" Pais : contiene
+    Pais "1" --> "0..*" Ciudad : contiene
+    Ruta "0..*" --> "1" Ciudad : origen
+    Ruta "0..*" --> "1" Ciudad : destino
+    Ruta "0..*" --> "1" MedioTransporte : usa
+    Ciudad "1" --> "0..*" LugarTuristico : tiene
+    LugarTuristico "0..*" --> "1" Categoria : clasificado
+    Usuario "1" --> "0..*" Itinerario : crea
+    Itinerario "0..*" --> "0..*" LugarTuristico : incluye
+    Usuario "1" --> "0..*" Resena : escribe
+    LugarTuristico "1" --> "0..*" Resena : recibe
+
+    %% Colores por modelo de persistencia
+    style Continente fill:#cfe8ff,stroke:#1565c0
+    style Pais fill:#cfe8ff,stroke:#1565c0
+    style Ciudad fill:#cfe8ff,stroke:#1565c0
+    style Ruta fill:#cfe8ff,stroke:#1565c0
+
+    style LugarTuristico fill:#d7f5d7,stroke:#2e7d32
+    style Itinerario fill:#d7f5d7,stroke:#2e7d32
+
+    style Usuario fill:#ffe0b2,stroke:#e65100
+    style Resena fill:#ffe0b2,stroke:#e65100
+    style Categoria fill:#ffe0b2,stroke:#e65100
+    style MedioTransporte fill:#ffe0b2,stroke:#e65100

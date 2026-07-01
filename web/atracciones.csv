@@ -1,0 +1,57 @@
+ciudad, nombre, tipo, unesco
+"arica", "Playa Chinchorro", "Playa", FALSE
+"arica", "Morro de Arica", "Histórico", FALSE
+"putre", "Lago Chungará", "Naturaleza", FALSE
+"putre", "Parque Nacional Lauca", "Naturaleza", FALSE
+"iquique", "Gigante de Atacama", "Arqueológico", FALSE
+"iquique", "Playa Cavancha", "Playa", FALSE
+"iquique", "Salitrera Humberstone", "Patrimonio", TRUE
+"antofagasta", "Mano del Desierto", "Escultura", FALSE
+"antofagasta", "Monumento Natural La Portada", "Naturaleza", FALSE
+"san-pedro", "Observatorio ALMA", "Astronómico", FALSE
+"san-pedro", "Lagunas Altiplánicas", "Naturaleza", FALSE
+"san-pedro", "Laguna Chaxa (Salar de Atacama)", "Naturaleza", FALSE
+"san-pedro", "Géiseres del Tatio", "Naturaleza", FALSE
+"san-pedro", "Valle de la Luna", "Naturaleza", FALSE
+"copiapo", "Laguna Verde", "Naturaleza", FALSE
+"copiapo", "PN Nevado Tres Cruces", "Naturaleza", FALSE
+"caldera", "Bahía Inglesa", "Playa", FALSE
+"la-serena", "PN Bosque Fray Jorge", "Naturaleza", TRUE
+"la-serena", "Faro Monumental", "Histórico", FALSE
+"vicuna", "Observatorio Mamalluca", "Astronómico", FALSE
+"pisco-elqui", "Valle del Elqui", "Vino", FALSE
+"valparaiso", "Cerros de Valparaíso", "Patrimonio", TRUE
+"vina", "Reloj de Flores", "Urbano", FALSE
+"hanga-roa", "Ahu Tongariki", "Patrimonio", TRUE
+"hanga-roa", "Rano Raraku", "Patrimonio", TRUE
+"santiago", "Valle Nevado", "Aventura", FALSE
+"santiago", "Plaza de Armas", "Histórico", FALSE
+"santiago", "Cerro San Cristóbal", "Urbano", FALSE
+"santiago", "Sky Costanera", "Urbano", FALSE
+"san-jose-maipo", "Cajón del Maipo (Embalse El Yeso)", "Naturaleza", FALSE
+"rancagua", "Campamento minero Sewell", "Patrimonio", TRUE
+"rancagua", "Termas de Cauquenes", "Bienestar", FALSE
+"pichilemu", "Punta de Lobos", "Aventura", FALSE
+"talca", "RN Altos de Lircay", "Naturaleza", FALSE
+"constitucion", "Piedras de la Iglesia", "Naturaleza", FALSE
+"chillan", "Nevados de Chillán", "Aventura", FALSE
+"concepcion", "Salto del Laja", "Naturaleza", FALSE
+"temuco", "PN Conguillío", "Naturaleza", FALSE
+"villarrica", "Lago Villarrica", "Naturaleza", FALSE
+"pucon", "PN Huerquehue", "Naturaleza", FALSE
+"pucon", "Termas Geométricas", "Bienestar", FALSE
+"pucon", "Volcán Villarrica", "Aventura", FALSE
+"valdivia", "Mercado Fluvial", "Gastronomía", FALSE
+"valdivia", "Fuertes de Niebla", "Histórico", FALSE
+"valdivia", "Cervecería Kunstmann", "Gastronomía", FALSE
+"puerto-varas", "Lago Llanquihue", "Naturaleza", FALSE
+"puerto-varas", "Volcán Osorno", "Aventura", FALSE
+"puerto-varas", "Saltos del Petrohué", "Naturaleza", FALSE
+"castro", "Iglesias de Chiloé", "Patrimonio", TRUE
+"castro", "Palafitos de Castro", "Cultural", FALSE
+"coyhaique", "PN Queulat (Ventisquero Colgante)", "Naturaleza", FALSE
+"rio-tranquilo", "Capillas de Mármol", "Naturaleza", FALSE
+"punta-arenas", "Estrecho de Magallanes", "Histórico", FALSE
+"punta-arenas", "Pingüinera Isla Magdalena", "Naturaleza", FALSE
+"puerto-natales", "PN Torres del Paine", "Naturaleza", FALSE
+"puerto-natales", "Cueva del Milodón", "Naturaleza", FALSE

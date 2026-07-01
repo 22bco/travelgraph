@@ -1,0 +1,29 @@
+CREATE
+(p1:Producto {nombre:"iPhone 13", categoria:"Smartphone", precio:900, stock:10}),
+(p2:Producto {nombre:"Galaxy S21", categoria:"Smartphone"}),
+(p3:Producto {nombre:"MacBook Air", precio:1200, garantia:12}),
+(p4:Producto {nombre:"Dell XPS 13", categoria:"Laptop", precio:1100}),
+(p5:Producto {nombre:"AirPods Pro", descuento:0.1}),
+(p6:Producto {nombre:"Mouse Logitech"}),
+
+(u1:Usuario {nombre:"Juan", edad:25, ciudad:"Santiago"}),
+(u2:Usuario {nombre:"Ana"}),
+(u3:Usuario {nombre:"Pedro", edad:28}),
+(u4:Usuario {nombre:"Lucia", edad:35, premium:true}),
+
+(m1:Marca {nombre:"Apple", pais:"EEUU"}),
+(m2:Marca {nombre:"Samsung"}),
+(m3:Marca {nombre:"Dell", fundacion:1984}),
+
+(u1)-[:COMPRO {fecha:"2024-01", medio:"web"}]->(p1),
+(u1)-[:COMPRO]->(p5),
+(u2)-[:COMPRO {medio:"app"}]->(p2),
+(u3)-[:COMPRO {fecha:"2024-02"}]->(p1),
+(u3)-[:COMPRO]->(p3),
+(u4)-[:COMPRO {cuotas:12}]->(p4),
+(u4)-[:COMPRO]->(p6),
+
+(p1)-[:PERTENECE_A]->(m1),
+(p3)-[:PERTENECE_A]->(m1),
+(p2)-[:PERTENECE_A]->(m2),
+(p4)-[:PERTENECE_A]->(m3);

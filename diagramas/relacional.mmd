@@ -1,0 +1,30 @@
+classDiagram
+    direction LR
+
+    class Usuario {
+        «PK» id_usuario : INTEGER
+        nombre : VARCHAR(100)
+        email : VARCHAR(120) «UNIQUE»
+        pais_origen : VARCHAR(60)
+        fecha_registro : DATE
+    }
+    class Resena {
+        «PK» id_resena : INTEGER
+        calificacion : INTEGER 1..5
+        comentario : VARCHAR(500)
+        fecha : DATE
+        «FK» id_usuario : INTEGER
+        lugar_id : VARCHAR(60) «ref Mongo»
+    }
+    class Categoria {
+        «PK» id_categoria : INTEGER
+        nombre : VARCHAR(50)
+        descripcion : VARCHAR(200)
+    }
+    class MedioTransporte {
+        «PK» id_medio : INTEGER
+        nombre : VARCHAR(50)
+        tipo : VARCHAR(30)
+    }
+
+    Resena "0..*" --> "1" Usuario : id_usuario (FK)

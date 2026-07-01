@@ -1,0 +1,658 @@
+[
+ {
+  "nombre": "Cueva de las Manos",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -47.15,
+  "lon": -70.6667,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Manzana Jesuítica y Estancias de Córdoba",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -31.6561,
+  "lon": -64.4353,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Nacional Iguazú",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -25.705,
+  "lon": -54.2483,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Parque Nacional Los Glaciares",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -50.3305,
+  "lon": -73.2342,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Quebrada de Humahuaca",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -23.1999,
+  "lon": -65.3489,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "misiones jesuíticas guaraníes",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -27.2553,
+  "lon": -55.5317,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "parque nacional Los Alerces",
+  "paisCodigo": "AR",
+  "paisNombre": "Argentina",
+  "lat": -42.8075,
+  "lon": -71.8989,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Casco Histórico de Sucre",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -19.048,
+  "lon": -65.2596,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "El Fuerte de Samaipata",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -18.1784,
+  "lon": -63.819,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Misiones jesuíticas de Chiquitos",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -16.2748,
+  "lon": -62.5072,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Nacional Noel Kempff Mercado",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -14.2303,
+  "lon": -60.8467,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Potosí",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -19.5892,
+  "lon": -65.7533,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Qhapaq Ñan",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -18.25,
+  "lon": -69.5917,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Tiwanaku",
+  "paisCodigo": "BO",
+  "paisNombre": "Bolivia",
+  "lat": -16.5547,
+  "lon": -68.6733,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Brasilia",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -15.7939,
+  "lon": -47.8828,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro histórico de Ouro Preto",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -20.3858,
+  "lon": -43.5036,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Conjunto arquitectónico moderno de Pampulha",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -19.8519,
+  "lon": -43.9736,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Plaza San Francisco",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -11.0136,
+  "lon": -37.2056,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Santuario del Buen Jesús de Matosinhos (Congonhas)",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -20.5078,
+  "lon": -43.8607,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Sitio Roberto Burle Marx",
+  "paisCodigo": "BR",
+  "paisNombre": "Brasil",
+  "lat": -23.0238,
+  "lon": -43.5447,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Eje cafetero",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 4.9026,
+  "lon": -75.617,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Arqueológico Nacional de Tierradentro",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 2.583,
+  "lon": -76.033,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Arqueológico de San Agustín",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 1.9167,
+  "lon": -76.2333,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque nacional natural Sierra de Chiribiquete",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 0.7006,
+  "lon": -72.8054,
+  "tipo": "Mixto"
+ },
+ {
+  "nombre": "Puerto, fortalezas y conjunto monumental de Cartagena",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 10.4167,
+  "lon": -75.5333,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Santa Cruz de Mompós",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 9.2394,
+  "lon": -74.425,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Santuario de fauna y flora de Malpelo",
+  "paisCodigo": "CO",
+  "paisNombre": "Colombia",
+  "lat": 4.0,
+  "lon": -81.6,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Esferas de piedra de los Diquís",
+  "paisCodigo": "CR",
+  "paisNombre": "Costa Rica",
+  "lat": 8.9385,
+  "lon": -83.5025,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque nacional Isla del Coco",
+  "paisCodigo": "CR",
+  "paisNombre": "Costa Rica",
+  "lat": 5.5333,
+  "lon": -87.0667,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Área de conservación Guanacaste",
+  "paisCodigo": "CR",
+  "paisNombre": "Costa Rica",
+  "lat": 10.85,
+  "lon": -85.6167,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Castillo de San Pedro de la Roca",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 19.9687,
+  "lon": -75.8703,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro Histórico de Camagüey",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 22.1424,
+  "lon": -80.4531,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro Histórico de Cienfuegos",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 22.1456,
+  "lon": -80.4364,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Habana Vieja y su sistema de fortificaciones",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 23.1333,
+  "lon": -82.35,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Paisaje arqueológico de las primeras plantaciones de café de Cuba",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 20.03,
+  "lon": -75.3914,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque nacional Alejandro de Humboldt",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 20.4967,
+  "lon": -74.8579,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Trinidad y Valle de los Ingenios",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 21.8031,
+  "lon": -79.9844,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Valle de Viñales",
+  "paisCodigo": "CU",
+  "paisNombre": "Cuba",
+  "lat": 22.6167,
+  "lon": -83.7167,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Ciudad Colonial",
+  "paisCodigo": "DO",
+  "paisNombre": "República Dominicana",
+  "lat": 18.473,
+  "lon": -69.883,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro histórico de Cuenca",
+  "paisCodigo": "EC",
+  "paisNombre": "Ecuador",
+  "lat": -2.8979,
+  "lon": -79.0049,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Islas Galápagos",
+  "paisCodigo": "EC",
+  "paisNombre": "Ecuador",
+  "lat": -0.623,
+  "lon": -90.3612,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Parque nacional Sangay",
+  "paisCodigo": "EC",
+  "paisNombre": "Ecuador",
+  "lat": -1.8333,
+  "lon": -78.3333,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Quito",
+  "paisCodigo": "EC",
+  "paisNombre": "Ecuador",
+  "lat": -0.22,
+  "lon": -78.5125,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Antigua Guatemala",
+  "paisCodigo": "GT",
+  "paisNombre": "Guatemala",
+  "lat": 14.5565,
+  "lon": -90.7338,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Colegio Compañía de Jesús",
+  "paisCodigo": "GT",
+  "paisNombre": "Guatemala",
+  "lat": 14.5579,
+  "lon": -90.7354,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque nacional Tikal",
+  "paisCodigo": "GT",
+  "paisNombre": "Guatemala",
+  "lat": 17.2167,
+  "lon": -89.6167,
+  "tipo": "Mixto"
+ },
+ {
+  "nombre": "Quiriguá",
+  "paisCodigo": "GT",
+  "paisNombre": "Guatemala",
+  "lat": 15.2694,
+  "lon": -89.0403,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Takalik Abaj",
+  "paisCodigo": "GT",
+  "paisNombre": "Guatemala",
+  "lat": 14.6458,
+  "lon": -91.7361,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Copán",
+  "paisCodigo": "HN",
+  "paisNombre": "Honduras",
+  "lat": 14.838,
+  "lon": -89.1424,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Reserva de la biosfera de Río Plátano",
+  "paisCodigo": "HN",
+  "paisNombre": "Honduras",
+  "lat": 15.6,
+  "lon": -84.8,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Calakmul",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 18.105,
+  "lon": -89.8106,
+  "tipo": "Mixto"
+ },
+ {
+  "nombre": "Centro histórico de Oaxaca y zona arqueológica de Monte Albán",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 17.0619,
+  "lon": -96.7217,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Ciudad Universitaria",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 19.3322,
+  "lon": -99.1881,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Ciudad prehispánica de Uxmal",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 20.3617,
+  "lon": -89.7703,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Misiones franciscanas de la Sierra Gorda de Querétaro",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 21.2039,
+  "lon": -99.4639,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Palenque",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 17.4842,
+  "lon": -92.0464,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Teotihuacan",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 19.6925,
+  "lon": -98.8439,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Tlacotalpan",
+  "paisCodigo": "MX",
+  "paisNombre": "México",
+  "lat": 18.613,
+  "lon": -95.6563,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Catedral de León",
+  "paisCodigo": "NI",
+  "paisNombre": "Nicaragua",
+  "lat": 12.435,
+  "lon": -86.8781,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Ruínas de León Viejo",
+  "paisCodigo": "NI",
+  "paisNombre": "Nicaragua",
+  "lat": 12.4005,
+  "lon": -86.6178,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Fortificaciones de la costa caribe de Panamá",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 9.5539,
+  "lon": -79.6558,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Nacional Coiba",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 7.48,
+  "lon": -81.79,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Parque nacional Darién",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 7.7361,
+  "lon": -77.5472,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Reserva de la cordillera de Talamanca",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 9.4069,
+  "lon": -82.9386,
+  "tipo": "Natural"
+ },
+ {
+  "nombre": "Ruta colonial transístmica de Panamá",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 8.9524,
+  "lon": -79.5347,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Sitio arqueológico de Panamá Viejo y distrito histórico de Panamá",
+  "paisCodigo": "PA",
+  "paisNombre": "Panamá",
+  "lat": 8.9511,
+  "lon": -79.5406,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro histórico de Arequipa",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -16.4,
+  "lon": -71.5333,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Centro histórico del Cusco",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -13.5183,
+  "lon": -71.9781,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Chan Chan",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -8.1106,
+  "lon": -79.075,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Chavín de Huántar",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -9.5928,
+  "lon": -77.1785,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Complejo arqueoastronómico de Chankillo",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -9.5569,
+  "lon": -78.2359,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Líneas de Nazca",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -14.6975,
+  "lon": -75.135,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque nacional del Río Abiseo",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -7.75,
+  "lon": -77.25,
+  "tipo": "Mixto"
+ },
+ {
+  "nombre": "Santuario histórico de Machu Picchu",
+  "paisCodigo": "PE",
+  "paisNombre": "Perú",
+  "lat": -13.1167,
+  "lon": -72.5833,
+  "tipo": "Mixto"
+ },
+ {
+  "nombre": "Misiones jesuíticas de La Santísima Trinidad de Paraná y Jesús de Tavarangüé",
+  "paisCodigo": "PY",
+  "paisNombre": "Paraguay",
+  "lat": -27.056,
+  "lon": -55.753,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Joya de Cerén",
+  "paisCodigo": "SV",
+  "paisNombre": "El Salvador",
+  "lat": 13.8275,
+  "lon": -89.3562,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Barrio histórico de la ciudad de Colonia del Sacramento",
+  "paisCodigo": "UY",
+  "paisNombre": "Uruguay",
+  "lat": -34.4715,
+  "lon": -57.8512,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Iglesia de Cristo Obrero y Nuestra Señora de Lourdes",
+  "paisCodigo": "UY",
+  "paisNombre": "Uruguay",
+  "lat": -34.744,
+  "lon": -55.766,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "paisaje cultural industrial de Fray Bentos",
+  "paisCodigo": "UY",
+  "paisNombre": "Uruguay",
+  "lat": -33.1178,
+  "lon": -58.3317,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Ciudad Universitaria de Caracas",
+  "paisCodigo": "VE",
+  "paisNombre": "Venezuela",
+  "lat": 10.4908,
+  "lon": -66.8906,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Coro y su puerto",
+  "paisCodigo": "VE",
+  "paisNombre": "Venezuela",
+  "lat": 11.4,
+  "lon": -69.6833,
+  "tipo": "Cultural"
+ },
+ {
+  "nombre": "Parque Nacional Canaima",
+  "paisCodigo": "VE",
+  "paisNombre": "Venezuela",
+  "lat": 5.3193,
+  "lon": -61.7954,
+  "tipo": "Natural"
+ }
+]

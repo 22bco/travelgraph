@@ -1,0 +1,83 @@
+classDiagram
+    direction TB
+
+    class Continente {
+        +String codigo
+        +String nombre
+    }
+    class Pais {
+        +String codigo
+        +String nombre
+        +String idioma
+        +String moneda
+    }
+    class Ciudad {
+        +String id
+        +String nombre
+        +Float latitud
+        +Float longitud
+    }
+    class LugarTuristico {
+        +String id
+        +String nombre
+        +String descripcion
+        +Money precioEntrada
+        +Map horarios
+        +List actividades
+        +List fotos
+    }
+    class Ruta {
+        +String id
+        +Float distanciaKm
+        +Float duracionHoras
+        +Float costoUSD
+    }
+    class Categoria {
+        +Int id
+        +String nombre
+        +String descripcion
+    }
+    class Usuario {
+        +Int id
+        +String nombre
+        +String email
+        +String paisOrigen
+        +Date fechaRegistro
+    }
+    class Itinerario {
+        +String id
+        +String titulo
+        +Date fechaInicio
+        +Date fechaFin
+    }
+    class Resena {
+        +Int id
+        +Int calificacion
+        +String comentario
+        +Date fecha
+    }
+    class MedioTransporte {
+        +Int id
+        +String nombre
+        +String tipo
+    }
+    class ItinerarioLugar {
+        +Int dia
+        +Int orden
+        +String notas
+    }
+
+    Continente "1" --> "0..*" Pais : contiene
+    Pais "1" --> "0..*" Ciudad : contiene
+    Ciudad "1" --> "0..*" LugarTuristico : tiene
+    %% Ruta reificada como clase: conecta dos Ciudad (origen/destino) y usa un MedioTransporte
+    Ruta "0..*" --> "1" Ciudad : origen
+    Ruta "0..*" --> "1" Ciudad : destino
+    Ruta "0..*" --> "1" MedioTransporte : usa
+    LugarTuristico "0..*" --> "1" Categoria : clasificado
+    Usuario "1" --> "0..*" Itinerario : crea
+    Usuario "1" --> "0..*" Resena : escribe
+    LugarTuristico "1" --> "0..*" Resena : recibe
+    %% ItinerarioLugar (clase de asociación) reifica la M:N Itinerario-LugarTuristico
+    Itinerario "1" --> "0..*" ItinerarioLugar
+    ItinerarioLugar "0..*" --> "1" LugarTuristico

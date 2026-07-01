@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "itin-001",
+    "usuarioId": 1,
+    "titulo": "Sudamérica en 10 días",
+    "fechaInicio": "2026-07-01",
+    "fechaFin": "2026-07-10",
+    "dias": [
+      {
+        "dia": 1,
+        "fecha": "2026-07-01",
+        "ciudadId": "cusco",
+        "lugares": [
+          { "lugarId": "lug-machu-picchu", "orden": 1, "notas": "Reservar turno 06:00" }
+        ]
+      },
+      {
+        "dia": 4,
+        "fecha": "2026-07-04",
+        "ciudadId": "rio",
+        "lugares": [
+          { "lugarId": "lug-cristo-redentor", "orden": 1, "notas": "Ir temprano, menos fila" }
+        ]
+      },
+      {
+        "dia": 8,
+        "fecha": "2026-07-08",
+        "ciudadId": "puerto-natales",
+        "lugares": [
+          { "lugarId": "lug-torres-paine", "orden": 1, "notas": "Llevar ropa de lluvia" }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "itin-002",
+    "usuarioId": 2,
+    "titulo": "Escapada a Valparaíso",
+    "fechaInicio": "2026-08-15",
+    "fechaFin": "2026-08-16",
+    "dias": [
+      {
+        "dia": 1,
+        "fecha": "2026-08-15",
+        "ciudadId": "valpo",
+        "lugares": [
+          { "lugarId": "lug-cerros-valpo", "orden": 1, "notas": "Tour de murales" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelGraph — Visor turístico</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    #app { display: flex; height: 100vh; }
+    #sidebar { width: 330px; background: #0f172a; color: #e2e8f0; padding: 18px; overflow-y: auto; }
+    #main { flex: 1; position: relative; }
+    #map, #grafo { position: absolute; inset: 0; }
+    #grafo { display: none; background: #f8fafc; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    .sub { color: #94a3b8; font-size: 12px; margin-bottom: 14px; }
+    .tabs { display:flex; gap:6px; margin-bottom:14px; }
+    .tab { flex:1; text-align:center; padding:8px; border-radius:8px; background:#1e293b; cursor:pointer; font-size:13px; }
+    .tab.active { background:#2563eb; color:#fff; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .stat { background: #1e293b; border-radius: 8px; padding: 8px 10px; }
+    .stat b { font-size: 20px; display: block; }
+    .stat span { font-size: 11px; color: #94a3b8; }
+    .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #94a3b8; margin: 14px 0 6px; }
+    .chk, .toggle { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; cursor: pointer; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .legend-zona { display:flex; align-items:center; gap:8px; font-size:13px; padding:3px 0; }
+    select, button { width:100%; padding:7px; border-radius:7px; border:1px solid #334155; background:#1e293b; color:#e2e8f0; font-size:13px; margin-bottom:6px; }
+    button { background:#2563eb; border:none; cursor:pointer; font-weight:600; }
+    button:hover { background:#1d4ed8; }
+    #resultadoRuta { background:#1e293b; border-radius:8px; padding:10px; font-size:13px; margin-top:8px; display:none; }
+    #resultadoRuta .paso { padding:2px 0; }
+    .leaflet-popup-content { font-size: 13px; line-height: 1.4; }
+    .leaflet-popup-content h3 { margin: 0 0 4px; font-size: 14px; }
+    .badge { display:inline-block; background:#fde68a; color:#92400e; font-size:10px; padding:1px 5px; border-radius:4px; margin-left:4px; }
+    .atr { margin: 2px 0; } .atr small { color:#64748b; }
+    footer { margin-top: 18px; font-size: 11px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>🌎 TravelGraph</h1>
+      <div class="sub" id="subtitulo">Visor turístico · datos desde Neo4j</div>
+
+      <div class="tabs">
+        <div class="tab active" data-view="map">🗺️ Mapa</div>
+        <div class="tab" data-view="grafo">🕸️ Grafo</div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="section-title">🔎 Buscar ruta</div>
+      <select id="origen"></select>
+      <select id="destino"></select>
+      <select id="criterio">
+        <option value="tramos">Menos tramos</option>
+        <option value="horas">Más rápida (horas)</option>
+        <option value="costo">Más barata (USD)</option>
+      </select>
+      <button id="btnBuscar">Trazar ruta</button>
+      <div id="resultadoRuta"></div>
+
+      <div id="ctrlMapa">
+        <div class="section-title">📍 Ir a un lugar</div>
+        <input id="busca" list="lugaresList" placeholder="Ciudad o sitio UNESCO…" style="width:100%;padding:7px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:13px;margin-bottom:6px" />
+        <datalist id="lugaresList"></datalist>
+        <div style="display:flex;gap:6px">
+          <button id="btnIr" style="flex:1">Ir</button>
+          <button id="btnReset" style="flex:1;background:#334155">Reset vista</button>
+        </div>
+
+        <div class="section-title">Zonas</div>
+        <div id="zonas"></div>
+        <div class="section-title">Capas</div>
+        <label class="toggle"><input type="checkbox" id="toggleRutas" checked /> Mostrar rutas</label>
+        <label class="toggle"><input type="checkbox" id="toggleUnesco" checked /> Sitios UNESCO</label>
+        <label class="toggle" id="wrapUnesco"><input type="checkbox" id="toggleSoloUnesco" /> Solo ciudades con UNESCO</label>
+        <div class="section-title">Tipo de sitio UNESCO</div>
+        <div class="legend-zona"><span class="dot" style="background:#d97706"></span> Cultural</div>
+        <div class="legend-zona"><span class="dot" style="background:#16a34a"></span> Natural</div>
+        <div class="legend-zona"><span class="dot" style="background:#9333ea"></span> Mixto</div>
+      </div>
+
+      <div id="ctrlGrafo" style="display:none">
+        <div class="section-title">Nodos</div>
+        <div class="legend-zona"><span class="dot" style="background:#a855f7"></span> Continente</div>
+        <div class="legend-zona"><span class="dot" style="background:#3b82f6"></span> País</div>
+        <div class="legend-zona"><span class="dot" style="background:#22c55e"></span> Ciudad / Capital</div>
+        <div class="legend-zona" id="legAtr"><span class="dot" style="background:#f59e0b"></span> Atracción</div>
+        <div class="section-title">Capas</div>
+        <label class="toggle" id="wrapGrafoAtr"><input type="checkbox" id="grafoAtracciones" checked /> Mostrar atracciones</label>
+        <label class="toggle"><input type="checkbox" id="grafoRutas" checked /> Mostrar rutas</label>
+        <div class="sub" style="margin-top:10px">Arrastra los nodos para reorganizar.</div>
+      </div>
+
+      <footer>Mismo dataset que el Neo4j del trabajo. Países: mledoze/countries.</footer>
+    </aside>
+
+    <div id="main">
+      <div id="map"></div>
+      <div id="grafo"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <script src="data.js"></script>
+  <script>
+    const COLOR_MEDIO = { 'Avión':'#2563eb', 'Bus':'#16a34a', 'Auto':'#d97706', 'Ferry':'#0891b2' };
+    const PALETA = ['#e8833a','#2e9b6b','#2f7fd4','#8a4fd6','#d6456f','#0891b2','#ca8a04'];
+    const ciudadPorId = {};
+    DATA.ciudades.forEach(c => ciudadPorId[c.id] = c);
+
+    // Color por zona (dinámico)
+    const zonasUnicas = [...new Set(DATA.ciudades.map(c => c.zona))];
+    const COLOR_ZONA = {};
+    zonasUnicas.forEach((z, i) => COLOR_ZONA[z] = PALETA[i % PALETA.length]);
+
+    const hayAtracciones = DATA.stats.atracciones > 0;
+    const RAIZ_LABEL = (DATA.raiz && DATA.raiz.label) || 'TravelGraph';
+
+    // Subtítulo + stats
+    document.getElementById('subtitulo').textContent = `${RAIZ_LABEL} · datos desde Neo4j`;
+    const s = DATA.stats;
+    const statsHTML = [
+      [`${s.paises ?? s.regiones}`, s.paises ? 'Países' : 'Regiones'],
+      [`${s.ciudades}`, 'Ciudades'],
+      [`${s.atracciones}`, 'Atracciones'],
+      [`${s.unesco}`, 'Sitios UNESCO'],
+    ];
+    document.getElementById('stats').innerHTML = statsHTML
+      .map(([b, t]) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+    if (!hayAtracciones) { document.getElementById('wrapUnesco').style.display='none';
+      document.getElementById('legAtr').style.display='none';
+      document.getElementById('wrapGrafoAtr').style.display='none'; }
+
+    // ================= MAPA =================
+    const map = L.map('map').setView([-15, -70], 3);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+
+    const rutasLayer = L.layerGroup().addTo(map);
+    DATA.rutas.forEach(r => {
+      const o = ciudadPorId[r.origen], d = ciudadPorId[r.destino];
+      if (!o || !d) return;
+      const linea = L.polyline([[o.lat, o.lon],[d.lat, d.lon]], { color: COLOR_MEDIO[r.medio] || '#888', weight: 2, opacity: 0.5 });
+      linea.bindTooltip(`${o.nombre} → ${d.nombre}<br>${r.medio} · ${r.horas} h · USD ${r.costo}`);
+      rutasLayer.addLayer(linea);
+    });
+
+    const zonasActivas = new Set(zonasUnicas);
+    let soloUnesco = false;
+    const marcadores = [];
+    DATA.ciudades.forEach(c => {
+      const tieneUnesco = c.atracciones.some(a => a.unesco);
+      const m = L.circleMarker([c.lat, c.lon], { radius: 6 + Math.min(c.atracciones.length, 6), color: '#fff', weight: 1.5, fillColor: COLOR_ZONA[c.zona] || '#888', fillOpacity: 0.9 });
+      const lista = c.atracciones.map(a => `<div class="atr">• ${a.nombre} <small>(${a.tipo})</small>${a.unesco ? '<span class="badge">UNESCO</span>' : ''}</div>`).join('');
+      m.bindPopup(`<h3>${c.nombre}</h3><div><small>${c.paisNombre || c.regionNombre || ''} · ${c.zona}</small></div>${lista ? '<div style="margin-top:6px">'+lista+'</div>' : ''}`);
+      m._ciudad = c; m._tieneUnesco = tieneUnesco; marcadores.push(m); m.addTo(map);
+    });
+    function aplicarFiltros() {
+      marcadores.forEach(m => {
+        const ok = zonasActivas.has(m._ciudad.zona) && (!soloUnesco || m._tieneUnesco);
+        if (ok) m.addTo(map); else map.removeLayer(m);
+      });
+    }
+    const zonasDiv = document.getElementById('zonas');
+    zonasUnicas.forEach(z => {
+      const lbl = document.createElement('label'); lbl.className = 'chk';
+      lbl.innerHTML = `<input type="checkbox" checked><span class="dot" style="background:${COLOR_ZONA[z]}"></span> ${z}`;
+      lbl.querySelector('input').addEventListener('change', e => { e.target.checked ? zonasActivas.add(z) : zonasActivas.delete(z); aplicarFiltros(); });
+      zonasDiv.appendChild(lbl);
+    });
+    document.getElementById('toggleRutas').addEventListener('change', e => { e.target.checked ? rutasLayer.addTo(map) : map.removeLayer(rutasLayer); });
+    document.getElementById('toggleSoloUnesco').addEventListener('change', e => { soloUnesco = e.target.checked; aplicarFiltros(); });
+
+    // Capa de sitios UNESCO (del resto de LATAM), coloreados por tipo
+    const COLOR_TIPO = { 'Cultural':'#d97706', 'Natural':'#16a34a', 'Mixto':'#9333ea' };
+    const unescoLayer = L.layerGroup().addTo(map);
+    (DATA.sitiosUnesco || []).forEach(u => {
+      const col = COLOR_TIPO[u.tipo] || '#fbbf24';
+      const m = L.circleMarker([u.lat, u.lon], { radius: 5, color: '#fff', weight: 1.2, fillColor: col, fillOpacity: 0.95 });
+      m.bindPopup(`<h3>${u.nombre}</h3><div><small>${u.paisNombre} · UNESCO ${u.tipo || ''}</small></div>`);
+      unescoLayer.addLayer(m);
+    });
+    document.getElementById('toggleUnesco').addEventListener('change', e => { e.target.checked ? unescoLayer.addTo(map) : map.removeLayer(unescoLayer); });
+
+    // ================= BUSCADOR DE RUTAS (Dijkstra) =================
+    const adj = {};
+    DATA.ciudades.forEach(c => adj[c.id] = []);
+    DATA.rutas.forEach(r => { adj[r.origen].push({ to:r.destino, edge:r }); adj[r.destino].push({ to:r.origen, edge:r }); });
+    const peso = { tramos: () => 1, horas: e => e.horas, costo: e => e.costo };
+    function dijkstra(start, end, criterio) {
+      if (start === end) return [{ ciudad: start, edge: null }];
+      const w = peso[criterio]; const dist = {}, prev = {}, vis = new Set();
+      DATA.ciudades.forEach(c => dist[c.id] = Infinity); dist[start] = 0;
+      const pq = [[0, start]];
+      while (pq.length) {
+        pq.sort((a,b) => a[0]-b[0]); const [d, u] = pq.shift();
+        if (vis.has(u)) continue; vis.add(u); if (u === end) break;
+        adj[u].forEach(({to, edge}) => { const nd = d + w(edge); if (nd < dist[to]) { dist[to]=nd; prev[to]={from:u,edge}; pq.push([nd,to]); } });
+      }
+      if (dist[end] === Infinity) return null;
+      const camino = []; let u = end;
+      while (u !== start) { const p = prev[u]; if (!p) return null; camino.unshift({ ciudad:u, edge:p.edge }); u = p.from; }
+      camino.unshift({ ciudad: start, edge: null }); return camino;
+    }
+    const selO = document.getElementById('origen'), selD = document.getElementById('destino');
+    [...DATA.ciudades].sort((a,b)=>a.nombre.localeCompare(b.nombre)).forEach(c => {
+      selO.insertAdjacentHTML('beforeend', `<option value="${c.id}">${c.nombre}</option>`);
+      selD.insertAdjacentHTML('beforeend', `<option value="${c.id}">${c.nombre}</option>`);
+    });
+    selO.selectedIndex = 0;
+    selD.selectedIndex = DATA.ciudades.length > 1 ? Math.max(1, Math.min(5, DATA.ciudades.length - 1)) : 0;
+    let rutaResaltada = L.layerGroup().addTo(map);
+    document.getElementById('btnBuscar').addEventListener('click', () => {
+      const o = selO.value, d = selD.value, crit = document.getElementById('criterio').value;
+      const box = document.getElementById('resultadoRuta'); rutaResaltada.clearLayers();
+      if (o === d) { box.style.display='block'; box.innerHTML='Elige origen y destino distintos.'; return; }
+      const camino = dijkstra(o, d, crit);
+      if (!camino) { box.style.display='block'; box.innerHTML='No hay ruta entre esas ciudades.'; return; }
+      let totalH = 0, totalC = 0;
+      const pasos = camino.map((p,i) => { if (p.edge){ totalH+=p.edge.horas; totalC+=p.edge.costo; }
+        const nom = ciudadPorId[p.ciudad].nombre;
+        return i===0 ? `<div class="paso">📍 ${nom}</div>` : `<div class="paso">↓ <small>${p.edge.medio}, ${p.edge.horas} h, USD ${p.edge.costo}</small><br>📍 ${nom}</div>`;
+      }).join('');
+      box.style.display='block';
+      box.innerHTML = `<b>${camino.length-1} tramo(s)</b> · ${totalH.toFixed(1)} h · USD ${totalC}<hr style="border-color:#334155">${pasos}`;
+      const latlngs = camino.map(p => [ciudadPorId[p.ciudad].lat, ciudadPorId[p.ciudad].lon]);
+      rutaResaltada.addLayer(L.polyline(latlngs, { color:'#ef4444', weight:5, opacity:0.9 }));
+      camino.forEach(p => { const c = ciudadPorId[p.ciudad]; rutaResaltada.addLayer(L.circleMarker([c.lat,c.lon], { radius:7, color:'#ef4444', fillColor:'#fff', fillOpacity:1, weight:3 })); });
+      map.fitBounds(L.polyline(latlngs).getBounds(), { padding:[50,50] });
+    });
+
+    // ================= GRAFO (vis-network) =================
+    let red = null;
+    function construirGrafo() {
+      const verAtr = hayAtracciones && document.getElementById('grafoAtracciones').checked;
+      const verRutas = document.getElementById('grafoRutas').checked;
+      const nodes = [], edges = []; const paises = {};
+      nodes.push({ id:'raiz', label: RAIZ_LABEL, color:'#a855f7', shape:'dot', size:30, font:{size:18} });
+      DATA.ciudades.forEach(c => {
+        const pcod = c.paisCodigo || c.region, pnom = c.paisNombre || c.regionNombre;
+        if (!paises[pcod]) { paises[pcod] = true;
+          nodes.push({ id:'pais-'+pcod, label:pnom, color:'#3b82f6', shape:'dot', size:16 });
+          edges.push({ from:'raiz', to:'pais-'+pcod, color:'#cbd5e1' });
+        }
+        nodes.push({ id:'ciu-'+c.id, label:c.nombre, color:'#22c55e', shape:'dot', size:11 });
+        edges.push({ from:'pais-'+pcod, to:'ciu-'+c.id, color:'#cbd5e1' });
+        if (verAtr) c.atracciones.forEach((a,i) => { const aid='atr-'+c.id+'-'+i;
+          nodes.push({ id:aid, label:a.nombre, color: a.unesco?'#fbbf24':'#fcd34d', shape:'dot', size:7, font:{size:10} });
+          edges.push({ from:'ciu-'+c.id, to:aid, color:'#fde68a' }); });
+      });
+      if (verAtr) (DATA.sitiosUnesco || []).forEach((u,i) => { const uid='whc-'+i;
+        nodes.push({ id:uid, label:u.nombre, color:'#fbbf24', shape:'dot', size:7, font:{size:10} });
+        edges.push({ from:'pais-'+u.paisCodigo, to:uid, color:'#fde68a' }); });
+      if (verRutas) DATA.rutas.forEach(r => edges.push({ from:'ciu-'+r.origen, to:'ciu-'+r.destino, color: COLOR_MEDIO[r.medio]||'#888', width:2, arrows:'to' }));
+      const data = { nodes:new vis.DataSet(nodes), edges:new vis.DataSet(edges) };
+      const options = { physics:{ stabilization:true, barnesHut:{ gravitationalConstant:-9000, springLength:130 } }, interaction:{ hover:true }, nodes:{ borderWidth:1, color:{ border:'#fff' } } };
+      if (red) red.destroy();
+      red = new vis.Network(document.getElementById('grafo'), data, options);
+    }
+    const gAtr = document.getElementById('grafoAtracciones'); if (gAtr) gAtr.addEventListener('change', construirGrafo);
+    document.getElementById('grafoRutas').addEventListener('change', construirGrafo);
+
+    // ================= BUSCADOR "IR A" =================
+    const buscables = [];
+    DATA.ciudades.forEach(c => buscables.push({ n:c.nombre, lat:c.lat, lon:c.lon, label:`${c.nombre} · ${c.paisNombre||c.regionNombre||''}` }));
+    (DATA.sitiosUnesco || []).forEach(u => buscables.push({ n:u.nombre, lat:u.lat, lon:u.lon, label:`${u.nombre} · ${u.paisNombre} (UNESCO ${u.tipo||''})` }));
+    const dl = document.getElementById('lugaresList');
+    buscables.forEach(b => dl.insertAdjacentHTML('beforeend', `<option value="${b.n}">`));
+    function irA() {
+      const q = document.getElementById('busca').value.trim().toLowerCase();
+      if (!q) return;
+      const m = buscables.find(b => b.n.toLowerCase() === q) || buscables.find(b => b.n.toLowerCase().includes(q));
+      if (!m) return;
+      map.setView([m.lat, m.lon], 7);
+      L.popup().setLatLng([m.lat, m.lon]).setContent(`<b>${m.label}</b>`).openOn(map);
+    }
+    document.getElementById('btnIr').addEventListener('click', irA);
+    document.getElementById('busca').addEventListener('keydown', e => { if (e.key === 'Enter') irA(); });
+    document.getElementById('btnReset').addEventListener('click', () => { map.closePopup(); map.setView([-15, -70], 3); });
+
+    // ================= TABS =================
+    let grafoListo = false;
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); t.classList.add('active');
+      const v = t.dataset.view;
+      document.getElementById('map').style.display = v==='map'?'block':'none';
+      document.getElementById('grafo').style.display = v==='grafo'?'block':'none';
+      document.getElementById('ctrlMapa').style.display = v==='map'?'block':'none';
+      document.getElementById('ctrlGrafo').style.display = v==='grafo'?'block':'none';
+      if (v==='map') setTimeout(()=>map.invalidateSize(), 50);
+      if (v==='grafo' && !grafoListo) { construirGrafo(); grafoListo = true; }
+    }));
+  </script>
+</body>
+</html>
